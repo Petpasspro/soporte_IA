@@ -50,6 +50,7 @@
             { text: "🚀 Como ativar minha chapa?", next: "ativacao" },
             { text: "⚖️ Diferença: Comum vs VET", next: "comparar" },
             { text: "📱 Localização no iPhone/Android", next: "gps" },
+            { text: "✏️ Como alterar meus dados?", next: "alterar_dados" },
             { text: "💰 Valores e Parcerias", next: "comercial" },
             { text: "🩺 Prontuário Médico (Versão VET)", next: "vet" }
         ],
@@ -70,9 +71,14 @@
             options: [{ text: "Dúvida resolvida", next: "inicio" }]
         },
         comercial: {
-            text: "<b>Valores e Oportunidades de Negócio:</b><br><br>Para consultar os valores das nossas chapas inteligentes ou se você deseja ser um <b>parceiro oficial ou revendedor</b> em sua região, entre em contato com nosso setor comercial:<br><br>📧 E-mail: <a href='mailto:petpassco@petpassmg3d.com.br' class='contact-link'>petpassco@petpassmg3d.com.br</a><br>📸 Instagram: <a href='https://instagram.com/petpassbr' target='_blank' class='contact-link'>@petpassco</a> (via Direct).",
+            text: "<b>Valores e Oportunidades de Negócio:</b><br><br>Para consultar os valores das nossas chapas inteligentes ou se você deseja ser um <b>parceiro oficial ou revendedor</b> em sua região, entre em contato com nosso setor comercial:<br><br>📧 E-mail: <a href='mailto:petpassco@petpassmg3d.com.br' class='contact-link'>petpassco@petpassmg3d.com.br</a><br>📸 Instagram: <a href='https://instagram.com/petpassco' target='_blank' class='contact-link'>@petpassco</a> (via Direct).",
             options: [{ text: "Voltar ao início", next: "inicio" }]
-        }
+        },
+        alterar_dados: {
+            text: "Você tem total autonomia para atualizar as informações do seu pet (como foto, peso, idade, vacinas e histórico) através do seu link de edição seguro enviado no registro. <br><br>🚨 <b>Nota sobre E-mail e Telefone:</b> Estes são os <b>dados críticos</b> para o funcionamento dos alertas GPS e WhatsApp. Para evitar erros de digitação que possam deixar seu pet desprotegido, a alteração desses dois campos é feita exclusivamente pelo nosso suporte. <br><br>Basta solicitar a troca pelo e-mail: <b>petpassco@petpassmg3d.com.br</b>",
+            options: [{ text: "Entendido!", next: "inicio" }]
+        },
+
     };
 
     function showOptions(key) {
