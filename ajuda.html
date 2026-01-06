@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -27,7 +26,6 @@
 <body>
 
 <header>
-    <!-- REMPLAZA ESTA URL CON LA DE TU LOGO REAL -->
     <img src="logo_ia.png" alt="Pet Pass Logo">
     <div>Suporte Inteligente</div>
 </header>
@@ -35,7 +33,7 @@
 <div id="chat-container">
     <div class="msg ai">
         Olá! Sou a <b>Inteligência de Suporte da Pet Pass</b>. 🐾<br>
-        Estou aqui para esclarecer suas dúvidas sobre nossa tecnologia de identificação e gestão de saúde animal. <br><br><b>Como posso ajudar você hoje?</b>
+        Esclareça aqui suas dúvidas técnicas e de privacidade com total transparência. <br><br><b>Como posso ajudar você hoje?</b>
     </div>
 </div>
 
@@ -48,37 +46,40 @@
     const data = {
         inicio: [
             { text: "🚀 Como ativar minha chapa?", next: "ativacao" },
-            { text: "⚖️ Diferença: Comum vs VET", next: "comparar" },
-            { text: "📱 Localização no iPhone/Android", next: "gps" },
+            { text: "🔒 Privacidade e Documentos", next: "privacidade" },
+            { text: "📍 Precisão do GPS", next: "gps" },
+            { text: "⚖️ Comum vs VET: Dados", next: "comparar" },
             { text: "✏️ Como alterar meus dados?", next: "alterar_dados" },
-            { text: "💰 Valores e Parcerias", next: "comercial" },
-            { text: "🩺 Prontuário Médico (Versão VET)", next: "vet" }
+            { text: "💰 Valores e Parcerias", next: "comercial" }
         ],
         ativacao: {
-            text: "<b>Segurança em primeiro lugar:</b> Para ativar seu sistema, você deve escanear o QR Code que acompanha sua <b>Folha de Instruções</b> (o código mestre). <br><br>Não escaneie a chapinha diretamente para o registro. O manual garante que o ID seja vinculado exclusivamente ao seu e-mail de tutor. Após salvar os dados, a chapinha do pet estará ativa e pronta para uso.",
+            text: "<b>Passo a passo para ativação:</b> <br><br>1. Escaneie o QR Code que está no seu <b>Manual de Instruções</b> (não use a chapinha para o registro inicial).<br>2. No formulário, insira o <b>Número de Série (ID de ativação)</b> que está impresso no seu manual.<br>3. Salve os dados e pronto! Sua chapinha estará vinculada ao sistema e ativa imediatamente.",
             options: [{ text: "Entendido!", next: "inicio" }]
         },
-        comparar: {
-            text: "A Pet Pass oferece duas soluções distintas:<br><br>🔵 <b>Pet Pass Comum:</b> Focada em Segurança Ativa. Contém dados de identificação, fotos, contatos do tutor, alergias e localização GPS.<br><br>🔴 <b>Pet Pass VET:</b> Nosso sistema premium de Gestão de Saúde. Além da segurança, funciona como um <b>Prontuário Médico Portátil</b>, incluindo dados clínicos, procedimentos, histórico de visitas e <b>geração de PDF profissional</b>.",
-            options: [{ text: "Mais sobre a Versão VET", next: "vet" }, { text: "Voltar", next: "inicio" }]
-        },
-        vet: {
-            text: "O <b>Pet Pass VET</b> é a ferramenta definitiva para quem preza pela saúde do pet. <br><br>✅ <b>Diferencial Clínico:</b> Armazena nome da clínica, veterinário, vacinas aplicadas e histórico médico detalhado.<br>✅ <b>Recomendação:</b> Indicamos que o registro da Versão VET seja feito <b>em conjunto com seu médico veterinário</b> para garantir a precisão dos dados técnicos.<br>✅ <b>PDF:</b> Gere um histórico clínico oficial para viagens ou emergências.",
-            options: [{ text: "Excelente!", next: "inicio" }]
-        },
-        gps: {
-            text: "Nosso sistema de localização é ativo e funciona em 100% dos smartphones atuais. <br><br><b>Atenção Usuários de iPhone:</b> Certifique-se de que o Safari ou Chrome tenha permissão de acesso à localização nos Ajustes do iOS (Ajustes > Privacidade). Ao escanear, quem encontrar o pet deve clicar em <b>'Permitir'</b> para que o mapa seja enviado ao seu e-mail imediatamente.",
+        privacidade: {
+            text: "<b>Sua privacidade é nossa prioridade:</b> <br><br>• <b>Não solicitamos CPF</b> ou qualquer documento oficial.<br>• Seu e-mail e telefone pessoal <b>NÃO aparecem publicamente</b> na ficha. Eles servem apenas para configurar o botão de <b>WhatsApp</b> e enviar os alertas de <b>Geolocalização</b> em caso de emergência.",
             options: [{ text: "Dúvida resolvida", next: "inicio" }]
         },
-        comercial: {
-            text: "<b>Valores e Oportunidades de Negócio:</b><br><br>Para consultar os valores das nossas chapas inteligentes ou se você deseja ser um <b>parceiro oficial ou revendedor</b> em sua região, entre em contato com nosso setor comercial:<br><br>📧 E-mail: <a href='mailto:petpassco@petpassmg3d.com.br' class='contact-link'>petpassco@petpassmg3d.com.br</a><br>📸 Instagram: <a href='https://instagram.com/petpassco' target='_blank' class='contact-link'>@petpassco</a> (via Direct).",
-            options: [{ text: "Voltar ao início", next: "inicio" }]
+        comparar: {
+            text: "As versões diferem no volume de informações clínicas:<br><br>🔵 <b>Versão Comum:</b> Identificação, GPS e vacinas básicas.<br><br>🔴 <b>Versão VET:</b> Histórico clínico completo e procedimentos. **Importante:** Na versão VET, os dados de contato exibidos publicamente são os da **clínica veterinária**, protegendo a privacidade do tutor.",
+            options: [{ text: "Sobre a Versão VET", next: "vet" }, { text: "Voltar", next: "inicio" }]
+        },
+        gps: {
+            text: "A precisão da localização depende do dispositivo de quem escaneia:<br><br>🎯 <b>Exata (100%):</b> Quando o acesso é feito por um <b>Smartphone</b> com GPS ativo.<br>📍 <b>Aproximada:</b> Se o acesso for feito por um <b>Computador</b> (baseado no provedor de internet/IP).<br><br>*Nota: O sistema é otimizado para celulares para garantir segurança máxima.*",
+            options: [{ text: "Entendi!", next: "inicio" }]
+        },
+        vet: {
+            text: "O <b>Pet Pass VET</b> funciona como um prontuário médico digital. Recomendamos que o registro seja feito <b>junto com seu veterinário</b> para garantir a precisão dos dados clínicos. Inclui a geração de PDF oficial da ficha médica.",
+            options: [{ text: "Excelente!", next: "inicio" }]
         },
         alterar_dados: {
-            text: "Você tem total autonomia para atualizar as informações do seu pet (como foto, peso, idade, vacinas e histórico) através do seu link de edição seguro enviado no registro. <br><br>🚨 <b>Nota sobre E-mail e Telefone:</b> Estes são os <b>dados críticos</b> para o funcionamento dos alertas GPS e WhatsApp. Para evitar erros de digitação que possam deixar seu pet desprotegido, a alteração desses dois campos é feita exclusivamente pelo nosso suporte. <br><br>Basta solicitar a troca pelo e-mail: <b>petpassco@petpassmg3d.com.br</b>",
+            text: "Você tem autonomia total para alterar fotos, peso, idade e histórico. <br><br>⚠️ <b>Dados Críticos:</b> O e-mail e telefone do tutor só podem ser alterados pelo nosso suporte via e-mail (petpassco@petpassmg3d.com.br). Isso evita erros que poderiam comprometer as notificações de segurança.",
             options: [{ text: "Entendido!", next: "inicio" }]
         },
-
+        comercial: {
+            text: "Para consultar valores ou se tornar um parceiro oficial, entre em contato:<br><br>📧 E-mail: <a href='mailto:petpassco@petpassmg3d.com.br' class='contact-link'>petpassco@petpassmg3d.com.br</a><br>📸 Instagram: <a href='https://instagram.com/petpassco' target='_blank' class='contact-link'>@petpassco</a>",
+            options: [{ text: "Voltar ao início", next: "inicio" }]
+        }
     };
 
     function showOptions(key) {
